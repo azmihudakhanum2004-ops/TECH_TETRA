@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Edu | Environmental Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --primary-dark: #1F6B45;
+            --secondary: #4CAF50;
+            --accent: #FFC107;
+            --accent-dark: #FF8F00;
+            --light: #F5F9F7;
+            --dark: #1A3C2E;
+            --gray: #6B7280;
+            --light-gray: #E5E7EB;
+            --danger: #EF4444;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--light);
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .user-profile:hover {
+            background-color: #e8f5e9;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            padding: 20px 0 40px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-icon.primary {
+            background-color: var(--primary);
+        }
+
+        .card-icon.secondary {
+            background-color: var(--secondary);
+        }
+
+        .card-icon.accent {
+            background-color: var(--accent);
+        }
+
+        .card-icon.info {
+            background-color: var(--info);
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Challenges Section */
+        .challenges-section {
+            margin-bottom: 40px;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .challenge-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .challenge-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .challenge-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .challenge-content {
+            padding: 20px;
+        }
+
+        .challenge-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .challenge-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .challenge-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .challenge-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .challenge-points {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .challenge-difficulty {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .difficulty-easy {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .difficulty-medium {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .difficulty-hard {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Leaderboard Section */
+        .leaderboard-section {
+            margin-bottom: 40px;
+        }
+
+        .leaderboard-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 15px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .leaderboard-item:hover {
+            background-color: var(--light);
+        }
+
+        .rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .rank-1 {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .rank-2 {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .rank-3 {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .rank-other {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .user-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .user-school {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .user-points {
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        /* Analytics Section */
+        .analytics-section {
+            margin-bottom: 40px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .analytics-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container {
+            height: 250px;
+            margin-top: 15px;
+        }
+
+        /* Badges Section */
+        .badges-section {
+            margin-bottom: 40px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .badge-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .badge-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .badge-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .stats {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>Eco-Edu</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#lessons">Lessons</a>
+                    <a href="#challenges">Challenges</a>
+                    <a href="#leaderboard">Leaderboard</a>
+                    <a href="#analytics">Analytics</a>
+                </div>
+                <div class="user-actions">
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar">SP</div>
+                        <span>Student Profile</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Learn, Act, and Save Our Planet</h1>
+            <p>An interactive platform that transforms environmental education into real-world action through gamified learning and challenges.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">12,458</div>
+                    <div class="stat-label">Students Engaged</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">56,290</div>
+                    <div class="stat-label">Eco-Points Earned</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">3,847</div>
+                    <div class="stat-label">Challenges Completed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Dashboard Stats -->
+        <section class="dashboard">
+            <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Your Eco Dashboard</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon primary">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">1,250</div>
+                    <div class="card-label">Your Eco-Points</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon secondary">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">8</div>
+                    <div class="card-label">Badges Earned</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon accent">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">15</div>
+                    <div class="card-label">Challenges Completed</div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">#24</div>
+                    <div class="card-label">Your School Rank</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section class="badges-section">
+            <h2 class="section-title"><i class="fas fa-award"></i> Your Eco-Badges</h2>
+            <div class="badges-grid">
+                <div class="badge-card">
+                    <div class="badge-icon" style="background-color: #4CAF50;">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="badge-name">Recycling Hero</div>
+                    <div class="badge-desc">Recycled 50+ items</div>
+                </div>
+                <div class="badge-card">
+                    <div class="badge-icon" style="background-color: #2196F3;">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="badge-name">Water Saver</div>
+                    <div class="badge-desc">Saved 1000+ liters</div>
+                </div>
+                <div class="badge-card">
+                    <div class="badge-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="badge-name">Tree Planter</div>
+                    <div class="badge-desc">Planted 5+ trees</div>
+                </div>
+                <div class="badge-card">
+                    <div class="badge-icon" style="background-color: #9C27B0;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="badge-name">Energy Saver</div>
+                    <div class="badge-desc">Reduced energy use by 20%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section class="challenges-section" id="challenges">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Active Eco-Challenges</h2>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <div class="challenge-image" style="background: linear-gradient(45deg, #4CAF50, #81C784);"></div>
+                    <div class="challenge-content">
+                        <span class="challenge-category">Waste Management</span>
+                        <h3 class="challenge-title">Plastic-Free Week</h3>
+                        <p class="challenge-description">Go 7 days without using single-use plastics and document your journey.</p>
+                        <div class="challenge-meta">
+                            <div class="challenge-points">
+                                <i class="fas fa-star"></i> 350 Points
+                            </div>
+                            <span class="challenge-difficulty difficulty-medium">Medium</span>
+                        </div>
+                        <a href="#" class="btn start-challenge" data-challenge="plastic-free">Start Challenge</a>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-image" style="background: linear-gradient(45deg, #2196F3, #64B5F6);"></div>
+                    <div class="challenge-content">
+                        <span class="challenge-category">Water Conservation</span>
+                        <h3 class="challenge-title">Water Audit at Home</h3>
+                        <p class="challenge-description">Identify and fix water wastage points in your home.</p>
+                        <div class="challenge-meta">
+                            <div class="challenge-points">
+                                <i class="fas fa-star"></i> 250 Points
+                            </div>
+                            <span class="challenge-difficulty difficulty-easy">Easy</span>
+                        </div>
+                        <a href="#" class="btn start-challenge" data-challenge="water-audit">Start Challenge</a>
+                    </div>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-image" style="background: linear-gradient(45deg, #FF9800, #FFB74D);"></div>
+                    <div class="challenge-content">
+                        <span class="challenge-category">Biodiversity</span>
+                        <h3 class="challenge-title">Plant a Native Tree</h3>
+                        <p class="challenge-description">Plant and care for a native tree species in your community.</p>
+                        <div class="challenge-meta">
+                            <div class="challenge-points">
+                                <i class="fas fa-star"></i> 500 Points
+                            </div>
+                            <span class="challenge-difficulty difficulty-hard">Hard</span>
+                        </div>
+                        <a href="#" class="btn start-challenge" data-challenge="plant-tree">Start Challenge</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#" class="btn btn-outline">View All Challenges</a>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section class="leaderboard-section" id="leaderboard">
+            <h2 class="section-title"><i class="fas fa-medal"></i> Eco Leaderboard</h2>
+            <div class="leaderboard-container">
+                <div class="leaderboard-tabs">
+                    <div class="tab active" data-tab="school">School Level</div>
+                    <div class="tab" data-tab="district">District Level</div>
+                    <div class="tab" data-tab="state">State Level</div>
+                </div>
+                <div class="leaderboard-list" id="leaderboardContent">
+                    <!-- Leaderboard content will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section" id="analytics">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Environmental Impact Analytics</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>CO2 Reduction</h3>
+                    <p>Total CO2 saved by completed challenges</p>
+                    <div class="chart-container">
+                        <canvas id="co2Chart"></canvas>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>Water Conservation</h3>
+                    <p>Liters of water saved through challenges</p>
+                    <div class="chart-container">
+                        <canvas id="waterChart"></canvas>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>Waste Reduction</h3>
+                    <p>Kilograms of waste reduced or recycled</p>
+                    <div class="chart-container">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Challenge Modal -->
+    <div class="modal" id="challengeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalChallengeTitle">Challenge Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="modalChallengeContent">
+                <!-- Challenge details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Eco-Edu</h3>
+                    <p>Transforming environmental education through gamification and real-world action.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#lessons">Lessons</a></li>
+                        <li><a href="#challenges">Challenges</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Teacher Dashboard</a></li>
+                        <li><a href="#">School Registration</a></li>
+                        <li><a href="#">Curriculum Guide</a></li>
+                        <li><a href="#">Research & Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">support@eco-edu.org</a></li>
+                        <li><a href="#">+91 98765 43210</a></li>
+                        <li><a href="#">Feedback Form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Eco-Edu Environmental Education Platform. Aligned with NEP 2020.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for leaderboard
+        const leaderboardData = {
+            school: [
+                { name: "Greenwood Public School", location: "Delhi", points: 8450, avatar: "GP" },
+                { name: "Eco Scholars Academy", location: "Mumbai", points: 7890, avatar: "ES" },
+                { name: "Nature Guardians School", location: "Bangalore", points: 7210, avatar: "NG" },
+                { name: "Young Environmentalists", location: "Chennai", points: 6850, avatar: "YE" },
+                { name: "Eco-School Initiative", location: "Kolkata", points: 6540, avatar: "EI" }
+            ],
+            district: [
+                { name: "Delhi Central District", location: "Delhi", points: 24500, avatar: "DC" },
+                { name: "Mumbai Western District", location: "Mumbai", points: 21890, avatar: "MW" },
+                { name: "Bangalore South District", location: "Bangalore", points: 19850, avatar: "BS" },
+                { name: "Chennai Coastal District", location: "Chennai", points: 18760, avatar: "CC" },
+                { name: "Kolkata Eastern District", location: "Kolkata", points: 17640, avatar: "KE" }
+            ],
+            state: [
+                { name: "Maharashtra", location: "Western India", points: 125400, avatar: "MH" },
+                { name: "Karnataka", location: "Southern India", points: 112350, avatar: "KA" },
+                { name: "Tamil Nadu", location: "Southern India", points: 98760, avatar: "TN" },
+                { name: "Delhi", location: "Northern India", points: 89540, avatar: "DL" },
+                { name: "West Bengal", location: "Eastern India", points: 78450, avatar: "WB" }
+            ]
+        };
+
+        // Challenge details
+        const challengeDetails = {
+            "plastic-free": {
+                title: "Plastic-Free Week",
+                description: "Commit to avoiding single-use plastics for 7 consecutive days. This includes plastic bags, bottles, straws, and packaging.",
+                steps: [
+                    "Plan your week: Identify potential plastic use in your daily routine",
+                    "Find alternatives: Use reusable bags, bottles, and containers",
+                    "Document your journey: Take photos of your plastic-free alternatives",
+                    "Share your experience: Post about your challenges and successes"
+                ],
+                impact: "Reduces plastic pollution in oceans and landfills, conserves resources, and protects wildlife.",
+                duration: "7 days",
+                category: "Waste Management"
+            },
+            "water-audit": {
+                title: "Water Audit at Home",
+                description: "Conduct a comprehensive water usage assessment in your home and implement water-saving measures.",
+                steps: [
+                    "Check for leaks: Inspect faucets, toilets, and pipes for leaks",
+                    "Measure water flow: Time how long it takes to fill a liter container",
+                    "Identify high-usage areas: Note where most water is consumed",
+                    "Implement changes: Install water-saving devices or change habits"
+                ],
+                impact: "Reduces water consumption, lowers utility bills, and conserves freshwater resources.",
+                duration: "3 days",
+                category: "Water Conservation"
+            },
+            "plant-tree": {
+                title: "Plant a Native Tree",
+                description: "Plant and care for a native tree species in your community to support local biodiversity.",
+                steps: [
+                    "Research native species: Identify trees that are indigenous to your area",
+                    "Select a location: Choose a spot with adequate space and sunlight",
+                    "Plant the tree: Follow proper planting techniques",
+                    "Care and monitor: Water, mulch, and protect the tree as it grows"
+                ],
+                impact: "Improves air quality, provides habitat for wildlife, prevents soil erosion, and sequesters carbon.",
+                duration: "
